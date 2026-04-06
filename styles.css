@@ -1,11 +1,44 @@
+:root {
+  --mordor-primary: #a63a1d;
+  --mordor-primary-hover: #c74c25;
+  --mordor-gold: #c68a2d;
+  --mordor-gold-light: #e3ad52;
+  --mordor-bg: #070605;
+  --mordor-surface: #15110f;
+  --mordor-surface-2: #1d1714;
+  --mordor-surface-3: #2a211c;
+  --mordor-text: #eadfcf;
+  --mordor-text-muted: #ab9983;
+  --mordor-text-faint: #746558;
+  --mordor-border: #433329;
+  --mordor-border-light: #664534;
+  --mordor-border-soft: rgba(96, 72, 52, 0.22);
+  --mordor-critical: #f05a2a;
+  --mordor-high: #c86d1f;
+  --mordor-medium: #b8892d;
+  --mordor-low: #82915b;
+  --mordor-ring-gold: #efb44a;
+  --mordor-ring-glow: rgba(239, 180, 74, 0.28);
+  --mordor-green: #91a56a;
+  --mordor-red: #f05a2a;
+  --mordor-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  --mordor-shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.35);
+  --mordor-ember-wash: rgba(166, 58, 29, 0.18);
+  --mordor-ember-glow: rgba(240, 90, 42, 0.16);
+  --mordor-gold-wash: rgba(198, 138, 45, 0.12);
+  --mordor-gold-line: rgba(227, 173, 82, 0.24);
+  --mordor-ash-blue: #8ea0ab;
+  --mordor-plum: #8f6b78;
+}
+
 body {
-  background: var(--ig-surface-500, 0 0% 100%);
-  color: var(--ig-surface-500-contrast, black);
-  font-family: var(--ig-font-family);
+  background:
+    radial-gradient(circle at top, rgba(166, 58, 29, 0.16), transparent 26%),
+    radial-gradient(circle at 82% 12%, rgba(198, 138, 45, 0.08), transparent 18%),
+    linear-gradient(180deg, #120d0b 0%, #090807 32%, #070605 100%);
+  color: var(--mordor-text);
+  font-family: var(--ig-font-family, 'Segoe UI', system-ui, sans-serif);
   padding: 0;
-  /* font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif; */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -31,4 +64,232 @@ img, video {
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
+}
+
+/* Shared shell */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+  background-size: 120px 120px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.26), transparent 75%);
+  opacity: 0.2;
+}
+
+/* IgrCard global Mordor theme */
+igc-card,
+igc-card[outlined] {
+  --ig-card-background: var(--mordor-surface-2);
+  --ig-card-outline-color: transparent;
+  --ig-card-resting-elevation: none;
+  --ig-card-hover-elevation: none;
+  border-radius: 8px;
+  box-shadow: var(--mordor-shadow-sm);
+  transition: background 0.18s, box-shadow 0.18s, transform 0.18s;
+}
+
+igc-card:hover,
+igc-card[outlined]:hover {
+  --ig-card-background: var(--mordor-surface-3);
+  box-shadow: var(--mordor-shadow);
+  transform: translateY(-1px);
+}
+
+igc-card-header::part(base) {
+  padding: 14px 16px 10px;
+  background: transparent;
+}
+
+igc-card-header h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mordor-text);
+}
+
+igc-card-header h5 {
+  font-size: 11px;
+  color: var(--mordor-text-muted);
+  font-weight: 400;
+}
+
+igc-card-content::part(base) {
+  padding: 4px 16px 16px;
+}
+
+/* IgrChip Mordor theming */
+igc-chip {
+  --ig-size: var(--ig-size-small);
+  color: var(--mordor-text-muted);
+}
+
+igc-chip::part(base) {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent),
+    var(--mordor-surface-2);
+  border: 1px solid var(--mordor-border);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+igc-chip:hover::part(base) {
+  border-color: var(--mordor-border-light);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
+    var(--mordor-surface-3);
+}
+
+igc-chip[selected] {
+  color: var(--mordor-gold-light);
+}
+
+igc-chip[selected]::part(base) {
+  border-color: var(--mordor-gold);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent),
+    var(--mordor-gold-wash);
+  box-shadow: 0 0 0 1px rgba(198, 138, 45, 0.12);
+}
+
+/* Variant chips */
+igc-chip[variant="success"] {
+  color: #b8c88d;
+}
+
+igc-chip[variant="success"]::part(base) {
+  background: rgba(95, 112, 63, 0.22);
+  border-color: rgba(145, 165, 106, 0.34);
+}
+
+igc-chip[variant="warning"] {
+  color: var(--mordor-gold-light);
+}
+
+igc-chip[variant="warning"]::part(base) {
+  background: rgba(130, 82, 24, 0.24);
+  border-color: rgba(198, 138, 45, 0.34);
+}
+
+igc-chip[variant="danger"] {
+  color: #ff9a72;
+}
+
+igc-chip[variant="danger"]::part(base) {
+  background: rgba(112, 34, 17, 0.28);
+  border-color: rgba(240, 90, 42, 0.34);
+}
+
+igc-chip[variant="info"] {
+  color: #abb8be;
+}
+
+igc-chip[variant="info"]::part(base) {
+  background: rgba(53, 61, 68, 0.28);
+  border-color: rgba(142, 160, 171, 0.32);
+}
+
+igc-chip[variant="primary"] {
+  color: #c4a2ad;
+}
+
+igc-chip[variant="primary"]::part(base) {
+  background: rgba(73, 43, 52, 0.28);
+  border-color: rgba(143, 107, 120, 0.32);
+}
+
+/* IgrGridLite dark Mordor overrides */
+igc-grid-lite {
+  background: var(--mordor-surface-2);
+  color: var(--mordor-text);
+  border: 1px solid var(--mordor-border-soft);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--mordor-shadow-sm);
+}
+
+igc-grid-lite::part(base) {
+  background: var(--mordor-surface-2);
+  color: var(--mordor-text);
+  border: none;
+  box-shadow: none;
+}
+
+igc-grid-lite-header-cell::part(base) {
+  background:
+    linear-gradient(180deg, rgba(198, 138, 45, 0.08), transparent 70%),
+    var(--mordor-surface-2);
+  color: var(--mordor-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--mordor-border-soft);
+}
+
+igc-grid-lite-body-cell::part(base) {
+  background: transparent;
+  color: var(--mordor-text);
+  border-bottom: 1px solid rgba(96, 72, 52, 0.14);
+  font-size: 13px;
+}
+
+igc-grid-lite-body-row::part(base),
+igc-grid-lite-body-row:nth-child(even)::part(base),
+igc-grid-lite-body-row:nth-child(odd)::part(base) {
+  background: var(--mordor-surface-2);
+}
+
+igc-grid-lite-body-row:hover::part(base),
+igc-grid-lite-body-row:hover igc-grid-lite-body-cell::part(base) {
+  background: var(--mordor-surface-3);
+  color: var(--mordor-text);
+}
+
+/* IgrLinearProgress Mordor theme */
+igc-linear-progress::part(track) {
+  background: #332822;
+  border-radius: 999px;
+  height: 7px;
+}
+
+igc-linear-progress::part(fill) {
+  background: linear-gradient(90deg, var(--mordor-primary), var(--mordor-gold-light));
+  border-radius: 999px;
+}
+
+/* IgrExpansionPanel Mordor theme */
+igc-expansion-panel {
+  color: var(--mordor-text-muted);
+}
+
+igc-expansion-panel::part(header) {
+  background:
+    linear-gradient(180deg, rgba(198, 138, 45, 0.06), transparent 72%),
+    var(--mordor-surface-2);
+  border: 1px solid var(--mordor-border-soft);
+  border-radius: 6px;
+  padding: 10px 14px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+igc-expansion-panel::part(indicator) {
+  color: var(--mordor-text-faint);
+}
+
+/* IgrNavbar Mordor theme */
+igc-navbar::part(base) {
+  background:
+    linear-gradient(180deg, rgba(198, 138, 45, 0.05), transparent 75%),
+    var(--mordor-surface);
+  border-bottom: 1px solid var(--mordor-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+  padding: 0 24px;
+}
+
+igc-grid-lite-body-row:hover igc-grid-lite-body-cell::part(base) {
+  background: var(--mordor-surface-3);
 }

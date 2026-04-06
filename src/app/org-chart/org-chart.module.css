@@ -1,0 +1,210 @@
+:local(.page) {
+  padding: 28px 32px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+:local(.header) {
+  margin-bottom: 28px;
+}
+
+:local(.title) {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mordor-text);
+  margin: 0 0 6px 0;
+}
+
+:local(.subtitle) {
+  font-size: 13px;
+  color: var(--mordor-text-muted);
+  margin: 0;
+}
+
+:local(.sectionTitle) {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mordor-text-muted);
+  margin: 0 0 16px 0;
+}
+
+/* ─── Visual chart section ───────────────────────────────── */
+:local(.vizSection) {
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 6px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+:local(.chartScroll) {
+  overflow-x: auto;
+  overflow-y: visible;
+  padding-bottom: 16px;
+}
+
+:local(.chartContainer) {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  min-width: max-content;
+}
+
+/* ─── Node wrapper (column layout for each node + children) */
+:local(.nodeWrapper) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ─── Node card ─────────────────────────────────────────── */
+:local(.nodeCard) {
+  background: var(--mordor-surface-2);
+  border: 1px solid var(--mordor-border);
+  border-radius: 5px;
+  padding: 8px 12px;
+  min-width: 110px;
+  max-width: 150px;
+  text-align: center;
+  transition: border-color 0.15s;
+}
+
+:local(.nodeCard):hover {
+  border-color: var(--mordor-border-light);
+}
+
+:local(.nodeCardRoot) {
+  background: linear-gradient(180deg, rgba(166, 58, 29, 0.22), rgba(21, 17, 15, 0.92));
+  border-color: var(--mordor-primary);
+  min-width: 140px;
+  box-shadow: 0 0 22px var(--mordor-ember-glow);
+}
+
+:local(.rootEye) {
+  display: block;
+  font-size: 20px;
+  color: var(--mordor-gold);
+  margin-bottom: 6px;
+  text-shadow: 0 0 10px var(--mordor-gold);
+}
+
+:local(.nodeName) {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mordor-text);
+  margin-bottom: 3px;
+}
+
+:local(.nodeTitle) {
+  font-size: 10px;
+  color: var(--mordor-text-muted);
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+
+:local(.nodeTerritory) {
+  font-size: 10px;
+  color: var(--mordor-gold);
+  opacity: 0.8;
+}
+
+/* ─── Connector: vertical line going down from parent ──────*/
+:local(.downLine) {
+  width: 2px;
+  height: 24px;
+  background: var(--mordor-gold);
+  opacity: 0.5;
+}
+
+/* ─── Children row: horizontal layout of child columns ─────*/
+:local(.childrenRow) {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* ─── Child column ───────────────────────────────────────── */
+:local(.childCol) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 6px;
+  position: relative;
+}
+
+/* Top horizontal connector segments drawn using border-top */
+/* Each childCol contributes half the horizontal bar */
+:local(.childCol)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 2px;
+  background: var(--mordor-gold-line);
+}
+
+/* Right-side segment default (for non-last children) */
+:local(.childCol):not(:local(.lastChild)):not(:local(.onlyChild))::before {
+  left: 50%;
+  width: 50%;
+}
+
+/* Left-side segment for non-first, non-only children */
+:local(.childCol):not(:local(.firstChild)):not(:local(.onlyChild))::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 50%;
+  width: 50%;
+  height: 2px;
+  background: var(--mordor-gold-line);
+}
+
+/* Only child: no horizontal extensions */
+:local(.onlyChild)::before,
+:local(.onlyChild)::after {
+  display: none;
+}
+
+/* First child: only right extension */
+:local(.firstChild):not(:local(.onlyChild))::before {
+  left: 50%;
+  width: 50%;
+}
+
+:local(.firstChild):not(:local(.onlyChild))::after {
+  display: none;
+}
+
+/* Last child: only left extension */
+:local(.lastChild):not(:local(.onlyChild))::before {
+  right: 50%;
+  left: auto;
+  width: 50%;
+}
+
+/* Vertical line from horizontal bar down to node card */
+:local(.upLine) {
+  width: 2px;
+  height: 24px;
+  background: var(--mordor-gold-line);
+  margin-top: 0;
+}
+
+/* ─── Tree section ───────────────────────────────────────── */
+:local(.treeSection) {
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 6px;
+  padding: 24px;
+}
+
+:local(.treeWrapper) {
+  background: var(--mordor-surface-2);
+  border: 1px solid var(--mordor-border);
+  border-radius: 4px;
+  padding: 8px;
+}

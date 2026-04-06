@@ -1,0 +1,261 @@
+:local(.page) {
+  padding: 28px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+:local(.header) {
+  margin-bottom: 24px;
+}
+
+:local(.title) {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mordor-text);
+  margin: 0 0 6px 0;
+}
+
+:local(.subtitle) {
+  font-size: 13px;
+  color: var(--mordor-text-muted);
+  margin: 0;
+}
+
+/* ─── Stats strip ─────────────────────────────────────────── */
+:local(.statsStrip) {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+:local(.stat) {
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 6px;
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 80px;
+}
+
+:local(.statCritical) {
+  border-color: var(--mordor-critical);
+}
+
+:local(.statRing) {
+  border-color: var(--mordor-gold-line);
+}
+
+:local(.statValue) {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mordor-text);
+  line-height: 1;
+}
+
+:local(.statLabel) {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mordor-text-muted);
+}
+
+/* ─── Filters ─────────────────────────────────────────────── */
+:local(.filters) {
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+:local(.filterRow) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+:local(.filterLabel) {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mordor-text-muted);
+  min-width: 70px;
+  flex-shrink: 0;
+}
+
+:local(.filterChips) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ─── Result count ────────────────────────────────────────── */
+:local(.resultCount) {
+  font-size: 13px;
+  color: var(--mordor-text-muted);
+  margin: 0 0 16px 0;
+}
+
+:local(.resultCount) strong {
+  color: var(--mordor-text);
+}
+
+:local(.empty) {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--mordor-text-muted);
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 6px;
+}
+
+/* ─── Reports list ────────────────────────────────────────── */
+:local(.reportsList) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* IgrCard accent overrides for ring/critical reports */
+:local(.cardCritical) {
+  --ig-card-background: var(--mordor-ember-wash);
+  --ig-card-outline-color: rgba(240, 90, 42, 0.22);
+  border-left: 3px solid var(--mordor-critical) !important;
+}
+
+:local(.cardRing) {
+  --ig-card-background: var(--mordor-gold-wash);
+  --ig-card-outline-color: var(--mordor-gold-line);
+  border-left: 3px solid var(--mordor-gold) !important;
+}
+
+/* ─── Report header ───────────────────────────────────────── */
+:local(.reportHeader) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+:local(.reportMeta) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+:local(.reportAgent) {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mordor-text);
+}
+
+:local(.reportSep) {
+  color: var(--mordor-text-faint);
+}
+
+:local(.reportLocation) {
+  font-size: 13px;
+  color: var(--mordor-text-muted);
+}
+
+:local(.reportDate) {
+  font-size: 12px;
+  color: var(--mordor-text-faint);
+}
+
+:local(.reportBadges) {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ─── Summary ────────────────────────────────────────────── */
+:local(.reportSummary) {
+  font-size: 14px;
+  color: var(--mordor-text);
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+/* ─── Ring highlights ────────────────────────────────────── */
+:local(.ringHighlights) {
+  background: var(--mordor-gold-wash);
+  border: 1px solid var(--mordor-gold-line);
+  border-radius: 5px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+:local(.ringHighlightsTitle) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mordor-gold);
+  margin-bottom: 10px;
+}
+
+:local(.ringEye) {
+  font-size: 14px;
+  text-shadow: 0 0 8px var(--mordor-gold);
+}
+
+:local(.highlightsList) {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+:local(.highlightItem) {
+  font-size: 13px;
+  color: var(--mordor-gold-light);
+  line-height: 1.4;
+  padding-left: 16px;
+  position: relative;
+}
+
+:local(.highlightItem)::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  font-size: 8px;
+  color: var(--mordor-gold);
+  top: 3px;
+}
+
+/* ─── Details panel ──────────────────────────────────────── */
+:local(.detailsPanel) {
+  border-top: 1px solid var(--mordor-border);
+  padding-top: 12px;
+}
+
+:local(.panelTitle) {
+  font-size: 12px;
+  color: var(--mordor-text-muted);
+}
+
+:local(.detailsContent) {
+  padding: 12px 0 4px;
+}
+
+:local(.detailsText) {
+  font-size: 13px;
+  color: var(--mordor-text-muted);
+}

@@ -1,0 +1,153 @@
+:local(.page) {
+  padding: 28px 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+:local(.header) {
+  margin-bottom: 24px;
+}
+
+:local(.title) {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mordor-text);
+  margin: 0 0 6px 0;
+}
+
+:local(.subtitle) {
+  font-size: 13px;
+  color: var(--mordor-text-muted);
+  margin: 0;
+}
+
+/* ─── KPI Row ─────────────────────────────────────────────── */
+:local(.kpiRow) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+:local(.kpiCard) {
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 6px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+:local(.kpiValue) {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--mordor-text);
+  line-height: 1;
+}
+
+:local(.kpiLabel) {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mordor-text-muted);
+}
+
+/* ─── Cards grid ───────────────────────────────────────────── */
+:local(.grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+/* ─── IgrCardContent inner layout ─────────────────────────── */
+:local(.chipRow) {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+:local(.statsRow) {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 12px;
+}
+
+:local(.statBox) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+:local(.statValue) {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--mordor-text);
+  line-height: 1;
+}
+
+:local(.statLabel) {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mordor-text-faint);
+}
+
+:local(.productsRow) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+:local(.barRow) {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+:local(.barLabel) {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--mordor-text-muted);
+}
+
+:local(.utilHigh) { color: #ff9a72; font-weight: 600; }
+:local(.utilMed)  { color: var(--mordor-gold-light); font-weight: 600; }
+:local(.utilLow)  { color: #b8c88d; font-weight: 600; }
+
+/* ─── Production summary grid ─────────────────────────────── */
+:local(.gridSection) {
+  margin-top: 8px;
+}
+
+:local(.sectionTitle) {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mordor-text);
+  margin: 0 0 14px 0;
+}
+
+:local(.gridLiteContainer) {
+  height: 480px;
+  width: 100%;
+}
+
+:local(.mordorGrid) {
+  /* official Grid Lite theming vars */
+  --header-background: var(--mordor-surface-2);
+  --header-text-color: var(--mordor-text-muted);
+  --cell-active-border-color: var(--mordor-gold);
+  --row-hover-background: var(--mordor-surface-3);
+  --row-hover-text-color: var(--mordor-text);
+
+  /* make the whole grid shell match your cards */
+  background: var(--mordor-surface-2);
+  color: var(--mordor-text);
+  border: 1px solid var(--mordor-border-soft);
+  border-radius: 6px;
+  overflow: hidden;
+}

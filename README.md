@@ -1,48 +1,249 @@
-# react-test-mcp
+# Eye of Mordor
 
-This project was generated with [Ignite UI CLI](https://github.com/IgniteUI/igniteui-cli) version 15.0.0-rc.0.<br>
-The template builds upon a project bootstrapped with [Vite](https://vitejs.dev/).
+> The all-seeing command dashboard for running Mordor like an empire, not a campfire rumor. 👁️
 
-## Development server
+Eye of Mordor is a React and Ignite UI application themed as Sauron's all-seeing control center. It brings together military readiness, chain of command, food logistics, armory production, and spy intelligence into one interactive interface designed to feel dramatic, readable, and fast to scan.
 
-Run `ig start` to build the application, start a web server and open the application in the default browser. <br>
-The default serving port is `http://localhost:3003/`. Default serving port can be configured in `ignite-ui-cli.json` via `defaultProp` property.
+This is not a generic admin panel with a fantasy coat of paint. The app is built around the idea of a living command surface: something a Dark Lord would actually use to monitor battalions, puppet states, supplier health, critical alerts, and every whisper connected to the One Ring.
 
-## Build
+**And every line of it was generated through chat prompts — no manual scaffolding, no boilerplate hunting, no documentation spelunking.** This project is a showcase of what Ignite UI CLI MCP makes possible.
 
-Run `ig build` to build the application into an output directory.
+---
 
-## Step by step mode
+## Built with Ignite UI CLI MCP — One Command to Start Everything 🚀
 
-If you want to get a guided experience through the available options, you can initialize the step by step mode that will help you to create and setup your new application, as well as update a project previously created with the Ignite UI CLI. To start the guide, simply run the `ig` command.
+The entire project was created from a single command:
 
-## List templates
+```bash
+ig new
+```
 
-The `ig list` command lists all available templates for this project.
+That is it. Ignite UI CLI walked through the options — framework, template, theme — and produced a fully configured React + TypeScript + Vite project. But more importantly, it did not just generate source code. It set up the complete AI-assisted development environment automatically:
 
-## Adding components
+- **`.vscode/mcp.json`** — MCP server configuration for GitHub Copilot in VS Code, pre-wired and ready to use
+- **Ignite UI CLI MCP** — for scaffolding, component work, and documentation questions
+- **Ignite UI Theming MCP** — for palettes, themes, design tokens, and styling workflows
+- **Skills files** — domain-specific AI instruction files in `.claude/skills/` that teach the AI assistant how to use Ignite UI components correctly, apply theming, and optimize bundle size for this exact project
 
-Add a new component or template to the project passing component ID and choosing a name.
+No manual MCP setup. No copying JSON configuration from documentation pages. No hunting for the right import paths or component APIs. The project opened in VS Code and the AI tools were on and ready.
 
-`ig add <component/template> <component_name>`
+### What "Ready to Use" Actually Means
 
-The ID matches either a component ("grid", "category-chart", etc) or a predefined template. Predefined templates can provide either multiple components or fulfilling a specific use case like "form-validation", "master-detail" and so on.
+When `ig new` finishes, opening the project in VS Code gives you:
 
-## Running unit tests
+```
+.vscode/
+  mcp.json              ← Both MCP servers pre-configured
+.github/
+  copilot-instructions.md  ← AI coding conventions for this project
+.claude/
+  skills/
+    igniteui-react-components/     ← Component patterns, JSX, events, TypeScript
+    igniteui-react-customize-theme/  ← CSS variables, Sass, theming system
+    igniteui-react-optimize-bundle-size/  ← Tree-shaking, lazy loading, bundle analysis
+```
 
-Run `ig test` to execute the unit tests.
+Switch to GitHub Copilot Agent mode and you have a fully context-aware AI assistant that knows the Ignite UI component APIs, understands the theming system, and can scaffold or extend the application through plain-language prompts.
 
-## Commands Help
+### From Zero to Full Application — Just Prompts
 
-`ig help` lists the available commands and provides a brief description of what they do.
+After the project was created, the entire Eye of Mordor application was built through consecutive chat prompts. No manual component wiring, no boilerplate, no reference-chasing:
 
-## Learn More
+1. **Initial prompt** described the application concept — a dark ops dashboard for Mordor with six pages — and the AI scaffolded the full page structure, routing, navigation layout, mock data layer, and initial components.
+2. **Refinement prompts** replaced plain HTML with proper `IgrCard`, `IgrChip`, `IgrBadge`, `IgrGridLite`, `IgrLinearProgress`, and `IgrExpansionPanel` components from Ignite UI for React.
+3. **Theming prompts** applied a consistent dark Mordor palette across every component — cards, grids, chips, progress bars, navigation — using the correct CSS variable and `::part()` targeting patterns that the AI knew from the bundled skills.
+4. **Polish prompts** fixed visual details: grid heights, card color consistency, org chart layout, alert card accents.
 
-To get more help on the IgniteUI CLI go check out the [IgniteUI CLI Wiki](https://github.com/IgniteUI/igniteui-cli/wiki).
+Each prompt was a plain description. The AI handled the implementation.
 
-Learn more about Vite features in the [Vite documentation](https://vitejs.dev/guide/).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## The Two MCP Servers Behind the Build 🤖
 
+This project uses both Infragistics MCP servers, both configured automatically by `ig new`:
 
+### Ignite UI CLI MCP
 
+Handles everything related to project structure, components, and documentation:
+
+- scaffold new pages and components from a description
+- add Ignite UI components and wire them to data
+- update navigation, routing, and layout structure
+- answer questions about component APIs, properties, and events without leaving the chat
+- look up which component fits a given UI pattern
+
+### Ignite UI Theming MCP
+
+Handles everything related to visual styling:
+
+- generate color palettes with automatic shade variants from brand colors
+- create complete global themes for Material, Bootstrap, Fluent, or Indigo design systems in light or dark variants
+- customize individual component design tokens
+- adjust spacing, sizing, and border-radius globally or per component
+- detect the project platform automatically and use the correct import paths
+
+Both servers run via `npx` — no separate global install needed. The `.vscode/mcp.json` generated by the CLI has both configured and ready:
+
+```json
+{
+  "servers": {
+    "igniteui-cli": {
+      "command": "npx",
+      "args": ["-y", "igniteui-cli", "mcp"]
+    },
+    "igniteui-theming": {
+      "command": "npx",
+      "args": ["-y", "igniteui-theming", "igniteui-theming-mcp"]
+    }
+  }
+}
+```
+
+---
+
+## The Application: Eye of Mordor 🏰
+
+### Core Experience
+
+The application is structured like a dark operations center with dedicated areas for the major systems of Sauron's rule:
+
+- `Command Center` — consolidated overview with high-priority signals, key metrics, and quick access to major sections ⚙️
+- `Army Reports` — battalion strength, morale, health, race composition, and territorial deployment ⚔️
+- `High Command` — org chart for generals, lieutenants, and the broader chain of command ♜
+- `Food Supply` — supplier availability, production capacity, and workforce allocation 🌾
+- `Armory` — smithing output, utilization, and production locations 🔨
+- `Spy Network` — intelligence reports with special highlighting for One Ring activity 🕵️
+
+### What You Can Monitor 📊
+
+**Military Command ⚔️**
+
+- Battalion strength across Mordor, Isengard, and controlled territories
+- Morale and health indicators for fast readiness checks
+- Race composition and command ownership
+- High-level force totals and combat-ready counts
+
+**Logistics and Production 🌋**
+
+- Food supplier availability and monthly production
+- Worker deployment across food operations
+- Armory and smithing output by location
+- Utilization and production summaries for industrial oversight
+
+**Intelligence and Threat Tracking 👁️**
+
+- Critical field reports from across Middle-earth
+- Ring-related intelligence highlighted for immediate attention 💍
+- Location-based spy reports and urgency filtering
+- A dedicated One Ring status surface inside the command center
+
+### Design Direction 🎨
+
+The visual style leans into a "dark command chamber" feel:
+
+- low-light palette with molten gold and ember-red accents 🔥
+- compact, information-dense cards and grids
+- strong hierarchy for alert states and ring-related intelligence
+- themed navigation and dashboard framing centered on the Eye of Sauron
+
+The goal is to make the app feel cinematic without sacrificing usability.
+
+---
+
+## Built With 🛠️
+
+- `React 19`
+- `TypeScript`
+- `Vite`
+- `Ignite UI for React`
+- `React Router`
+- `Vitest`
+- `ESLint`
+- `Ignite UI CLI MCP` — project scaffolding, components, and documentation
+- `Ignite UI Theming MCP` — palettes, themes, and design tokens
+
+---
+
+## Try It Yourself 🚀
+
+Want to build something like this? The fastest path:
+
+```bash
+# Install Ignite UI CLI globally
+npm install -g igniteui-cli
+
+# Create a new project — CLI will walk you through the options
+# and write the MCP configuration for VS Code automatically
+ig new
+```
+
+Open the generated project in VS Code, switch GitHub Copilot to Agent mode, and start describing what you want to build.
+
+### Prerequisites
+
+- `Node.js` 18 or newer
+- `npm`
+- VS Code with GitHub Copilot (for MCP-assisted development)
+
+### Running This Project
+
+```bash
+npm install
+npm run start
+```
+
+The Vite dev server will start locally and serve the application for development.
+
+### Available Scripts 📜
+
+| Command | Description |
+|---------|-------------|
+| `npm run start` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint checks |
+| `npm run test` | Run the test suite with Vitest |
+
+---
+
+## Project Structure 🗂️
+
+```text
+.vscode/
+  mcp.json              MCP server configuration (auto-generated by ig new)
+.github/
+  copilot-instructions.md  AI coding conventions
+.claude/
+  skills/               Domain-specific AI instruction files
+    igniteui-react-components/
+    igniteui-react-customize-theme/
+    igniteui-react-optimize-bundle-size/
+src/
+  app/
+    home/               Command center dashboard
+    army/               Battalion and readiness reporting
+    org-chart/          Leadership hierarchy
+    food/               Supplier and food production tracking
+    armory/             Smithing and output monitoring
+    spy-reports/        Intelligence reports and Ring tracking
+    shared/             Layout and shared shell components
+    data/               Mock domain data for the Mordor world
+```
+
+---
+
+## Future Directions 🔮
+
+- richer drill-down views for battalions and suppliers
+- historical trends and territory comparisons
+- alert timelines and escalation flows
+- map-based intelligence and logistics views
+- persistent data and live updates
+
+---
+
+## Summary 🌑
+
+Eye of Mordor proves that a fully themed, multi-page, component-rich React application is not a multi-day project anymore. One CLI command creates the project and wires up the AI tooling. A handful of prompts builds the application. The AI knows the component APIs, the theming system, and the project conventions — because the generated project ships that knowledge as skills files, not as documentation you have to read yourself.
+
+That is what Ignite UI CLI MCP changes: the starting point is already intelligent.

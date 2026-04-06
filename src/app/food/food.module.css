@@ -1,0 +1,174 @@
+:local(.page) {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 28px 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+:local(.header) {
+  margin-bottom: 24px;
+}
+
+:local(.title) {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mordor-text);
+  margin: 0 0 6px 0;
+}
+
+:local(.subtitle) {
+  font-size: 13px;
+  color: var(--mordor-text-muted);
+  margin: 0;
+}
+
+/* ─── KPI Row ─────────────────────────────────────────────── */
+:local(.kpiRow) {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+:local(.kpiCard) {
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 6px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+:local(.kpiCardAlert) {
+  border-color: var(--mordor-critical);
+  box-shadow: 0 0 10px var(--mordor-ember-glow);
+}
+
+:local(.kpiValue) {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--mordor-text);
+  line-height: 1;
+}
+
+:local(.kpiValueAlert) {
+  color: var(--mordor-critical);
+}
+
+:local(.kpiLabel) {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mordor-text-muted);
+}
+
+/* ─── Cards grid ───────────────────────────────────────────── */
+:local(.grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+:local(.cardAlert) {
+  --ig-card-background: var(--mordor-ember-wash);
+  --ig-card-outline-color: rgba(240, 90, 42, 0.18);
+}
+
+/* ─── IgrCardContent inner layout ─────────────────────────── */
+:local(.chipRow) {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+:local(.statsRow) {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+:local(.statBox) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+:local(.statValue) {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mordor-text);
+  line-height: 1;
+}
+
+:local(.statLabel) {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mordor-text-faint);
+}
+
+:local(.barRow) {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+:local(.barLabel) {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--mordor-text-muted);
+}
+
+/* ─── GridLite section ─────────────────────────────────────── */
+:local(.gridLiteSection) {
+  margin-top: 8px;
+}
+
+:local(.sectionTitle) {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mordor-text-muted);
+  margin: 0 0 14px 0;
+}
+
+:local(.gridLiteContainer) {
+  height: 530px;
+  width: 100%;
+}
+
+:local(.gridLiteContainer) {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+:local(.gridLiteContainer) > * {
+  height: 100%;
+  width: 100%;
+}
+
+:local(.mordorGrid) {
+  /* official Grid Lite theming vars */
+  --header-background: var(--mordor-surface-2);
+  --header-text-color: var(--mordor-text-muted);
+  --cell-active-border-color: var(--mordor-gold);
+  --row-hover-background: var(--mordor-surface-3);
+  --row-hover-text-color: var(--mordor-text);
+
+  /* make the whole grid shell match your cards */
+  background: var(--mordor-surface-2);
+  color: var(--mordor-text);
+  border: 1px solid var(--mordor-border-soft);
+  border-radius: 6px;
+  overflow: hidden;
+}

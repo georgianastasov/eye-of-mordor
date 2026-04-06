@@ -1,0 +1,328 @@
+/* ─── Page layout ───────────────────────────────────────── */
+:local(.page) {
+  padding: 28px 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+:local(.header) {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+:local(.headerEye) {
+  font-size: 40px;
+  color: var(--mordor-gold);
+  text-shadow: 0 0 20px var(--mordor-gold), 0 0 40px var(--mordor-ring-glow);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+:local(.headerTitle) {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--mordor-text);
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+:local(.headerSubtitle) {
+  font-size: 13px;
+  color: var(--mordor-text-muted);
+  margin-top: 4px;
+  letter-spacing: 0.03em;
+}
+
+/* ─── KPI Row ──────────────────────────────────────────────── */
+:local(.kpiRow) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+:local(.kpiCard) {
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 6px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.2s;
+}
+
+:local(.kpiCard):hover {
+  border-color: var(--mordor-border-light);
+}
+
+:local(.kpiCardAlert) {
+  border-color: var(--mordor-critical);
+  box-shadow: 0 0 12px var(--mordor-ember-glow);
+}
+
+:local(.kpiCardRing) {
+  border-color: var(--mordor-gold);
+  box-shadow: 0 0 12px var(--mordor-ring-glow);
+}
+
+:local(.kpiValue) {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--mordor-text);
+  line-height: 1;
+}
+
+:local(.kpiValueAlert) {
+  color: var(--mordor-critical);
+}
+
+:local(.kpiValueRing) {
+  color: var(--mordor-gold);
+}
+
+:local(.kpiLabel) {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--mordor-text-muted);
+  text-transform: uppercase;
+}
+
+:local(.kpiSub) {
+  font-size: 11px;
+  color: var(--mordor-text-faint);
+  margin-top: 4px;
+}
+
+/* ─── Two-column layout ───────────────────────────────────── */
+:local(.columns) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+:local(.col) {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ─── Section ─────────────────────────────────────────────── */
+:local(.section) {
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 6px;
+  padding: 20px;
+}
+
+:local(.sectionTitle) {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mordor-text-muted);
+  margin: 0 0 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:local(.sectionIcon) {
+  color: var(--mordor-gold);
+  font-size: 14px;
+}
+
+:local(.empty) {
+  color: var(--mordor-text-muted);
+  font-size: 13px;
+}
+
+/* ─── Alert IgrCards ─────────────────────────────────────── */
+:local(.alertCardCritical) {
+  --ig-card-background: var(--mordor-ember-wash);
+  --ig-card-outline-color: rgba(240, 90, 42, 0.22);
+  border-left: 3px solid var(--mordor-critical) !important;
+  margin-bottom: 12px;
+}
+
+:local(.alertCardRing) {
+  --ig-card-background: var(--mordor-gold-wash);
+  --ig-card-outline-color: var(--mordor-gold-line);
+  border-left: 3px solid var(--mordor-gold) !important;
+  margin-bottom: 12px;
+}
+
+:local(.alertHeader) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+:local(.alertAgent) {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mordor-text);
+}
+
+:local(.alertLocation) {
+  font-size: 11px;
+  color: var(--mordor-text-muted);
+  flex: 1;
+}
+
+:local(.alertSummary) {
+  font-size: 13px;
+  color: var(--mordor-text);
+  line-height: 1.5;
+  margin: 0 0 8px 0;
+}
+
+:local(.ringHighlights) {
+  margin: 0;
+  padding: 0 0 0 16px;
+  list-style: disc;
+}
+
+:local(.ringHighlights) li {
+  font-size: 11px;
+  color: var(--mordor-gold-light);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+/* ─── Ring status IgrCard ───────────────────────────────── */
+:local(.ringStatusCard) {
+  --ig-card-background: var(--mordor-gold-wash);
+  --ig-card-outline-color: var(--mordor-gold-line);
+}
+
+:local(.ringStatusHeader) {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+:local(.ringGlyph) {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+:local(.ringStatusLine) {
+  font-size: 13px;
+  color: var(--mordor-text-muted);
+  margin: 0 0 6px 0;
+}
+
+:local(.ringStatusLine) strong {
+  color: var(--mordor-text);
+}
+
+:local(.ringThreat) {
+  color: var(--mordor-critical);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+:local(.ringNote) {
+  font-size: 12px;
+  color: var(--mordor-text-muted);
+  border-top: 1px solid var(--mordor-gold-line);
+  padding-top: 10px;
+  margin: 0;
+}
+
+/* ─── Stat row ───────────────────────────────────────────── */
+:local(.statRow) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+:local(.statItem) {
+  background: var(--mordor-surface-2);
+  border: 1px solid var(--mordor-border);
+  border-radius: 4px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+:local(.statItemAlert) {
+  border-color: var(--mordor-critical);
+}
+
+:local(.statValue) {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--mordor-text);
+  line-height: 1;
+}
+
+:local(.statLabel) {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mordor-text-muted);
+}
+
+/* ─── Progress ───────────────────────────────────────────── */
+:local(.progressRow) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+:local(.progressLabel) {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--mordor-text-muted);
+}
+
+/* ─── Quick links ────────────────────────────────────────── */
+:local(.quickLinks) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:local(.quickLink) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--mordor-surface-2);
+  border: 1px solid var(--mordor-border);
+  border-radius: 4px;
+  color: var(--mordor-text-muted);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+:local(.quickLink):hover {
+  border-color: var(--mordor-gold);
+  color: var(--mordor-gold);
+  background: var(--mordor-gold-wash);
+}
+
+:local(.quickLinkIcon) {
+  font-size: 13px;
+}
+
+/* ─── Animation ──────────────────────────────────────────── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+

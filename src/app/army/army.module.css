@@ -1,0 +1,137 @@
+:local(.page) {
+  padding: 28px 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+:local(.header) {
+  margin-bottom: 24px;
+}
+
+:local(.title) {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mordor-text);
+  margin: 0 0 6px 0;
+}
+
+:local(.subtitle) {
+  font-size: 13px;
+  color: var(--mordor-text-muted);
+  margin: 0;
+}
+
+/* ─── Filters ────────────────────────────────────────────── */
+:local(.filters) {
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+:local(.filterGroup) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+:local(.filterLabel) {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mordor-text-muted);
+  min-width: 72px;
+}
+
+:local(.filterChips) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ─── Summary bar ────────────────────────────────────────── */
+:local(.summaryBar) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: var(--mordor-text-muted);
+}
+
+:local(.summaryItem) strong {
+  color: var(--mordor-text);
+}
+
+:local(.summaryDivider) {
+  color: var(--mordor-border-light);
+}
+
+:local(.empty) {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--mordor-text-muted);
+  background: var(--mordor-surface);
+  border: 1px solid var(--mordor-border);
+  border-radius: 6px;
+}
+
+/* ─── Cards grid ─────────────────────────────────────────── */
+:local(.grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* ─── IgrCardContent inner layout ───────────────────────── */
+:local(.chipRow) {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+:local(.strengthRow) {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+:local(.strengthValue) {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mordor-text);
+  line-height: 1;
+}
+
+:local(.strengthLabel) {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mordor-text-faint);
+}
+
+:local(.barRow) {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+:local(.barLabel) {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--mordor-text-muted);
+}
+
+:local(.good) { color: #b8c88d; font-weight: 600; }
+:local(.medium) { color: var(--mordor-gold-light); font-weight: 600; }
+:local(.low) { color: #ff9a72; font-weight: 600; }
