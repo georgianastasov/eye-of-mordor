@@ -170,7 +170,7 @@ Want to build something like this? The fastest path:
 
 ```bash
 # Install Ignite UI CLI globally
-npm install -g igniteui-cli
+npm install -g igniteui-cli@15.0.0-rc.0
 
 # Create a new project — CLI will walk you through the options
 # and write the MCP configuration for VS Code automatically
